@@ -1,0 +1,10 @@
+{
+  "name": "magnitude",
+  "private": true,
+  "type": "module",
+  "description": "Zoom from inside a proton out to the edge of the observable universe, in the browser. No AI.",
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "serve": "python3 -m http.server 8797"
+  }
+}

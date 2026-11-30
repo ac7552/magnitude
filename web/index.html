@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Magnitude</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three.module.min.js" } }
+  </script>
+</head>
+<body>
+  <canvas id="view"></canvas>
+  <div id="labels"></div>
+
+  <aside id="panel">
+    <p class="kicker">Magnitude</p>
+    <h1 id="name"></h1>
+    <p id="blurb"></p>
+    <ul id="facts"></ul>
+    <p id="size"></p>
+  </aside>
+
+  <div id="scale"><div id="bar"></div><span id="barlabel"></span></div>
+
+  <footer>
+    <div class="controls">
+      <button id="in" title="Zoom in (W, +)">＋</button>
+      <button id="out" title="Zoom out (S, −)">－</button>
+      <button id="tour" title="Space">Tour</button>
+      <button onclick="document.getElementById('help').classList.toggle('show')" title="H">?</button>
+    </div>
+    <div id="trackwrap">
+      <div id="track"></div>
+      <input id="zoom" type="range" aria-label="View size">
+      <div class="ends"><span>10⁻¹⁸ m</span><span>10²⁷ m</span></div>
+    </div>
+  </footer>
+
+  <div id="help">
+    <table>
+      <tr><td>Zoom</td><td>wheel, <kbd>W</kbd><kbd>S</kbd>, <kbd>+</kbd><kbd>−</kbd>, or the slider (<kbd>Shift</kbd> for faster)</td></tr>
+      <tr><td>Turn</td><td>drag, <kbd>A</kbd><kbd>D</kbd></td></tr>
+      <tr><td>Tour from here outward</td><td><kbd>Space</kbd></td></tr>
+      <tr><td>Back to the proton</td><td><kbd>0</kbd></td></tr>
+      <tr><td>Jump to a layer</td><td>click its name on the track</td></tr>
+    </table>
+  </div>
+  <div id="fps"></div>
+  <div id="loading">Building the universe…</div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
